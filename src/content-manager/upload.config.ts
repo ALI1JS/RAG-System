@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { BadRequestException } from '@nestjs/common';
-import { extname, resolve } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 
 export const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -27,6 +27,11 @@ export function getStoragePath(): string {
   }
 
   return resolve(process.cwd(), storagePath);
+}
+
+/** Full path on disk for a filename stored in `Contents.docPath`. */
+export function resolveStoredDocPath(storedFileName: string): string {
+  return join(getStoragePath(), storedFileName);
 }
 
 export function documentFileFilter(
